@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="h4 mb-3">Administrator Dashboard</h2>
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 p-3">
+            <h5>Add Tracked Location</h5>
+            <form method="POST" class="row g-2">
+                <div class="col-md-4"><input name="city" class="form-control" placeholder="City" required></div>
+                <div class="col-md-4"><input name="state" class="form-control" placeholder="State"></div>
+                <div class="col-md-4"><input name="country" class="form-control" placeholder="Country"></div>
+                <div class="col-12"><button class="btn btn-primary btn-sm">Add Location</button></div>
+            </form>
+            <hr>
+            <h6>Tracked Locations</h6>
+            <ul class="list-group list-group-flush">
+                {% for l in locations %}<li class="list-group-item">{{ l.city }}, {{ l.state }} ({{ l.country }})</li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 p-3">
+            <h5>API Data Source Logs</h5>
+            <table class="table table-sm">
+                <thead><tr><th>Source</th><th>Status</th><th>Message</th><th>Time</th></tr></thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr><td>{{ log.source_name }}</td><td>{{ log.request_status }}</td><td>{{ log.message }}</td><td>{{ log.retrieved_at }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

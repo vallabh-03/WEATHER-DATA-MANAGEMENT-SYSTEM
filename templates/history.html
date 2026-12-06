@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm border-0 p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="h4 mb-0">Historical Weather Records</h3>
+        <form method="GET" class="d-flex gap-2">
+            <input type="text" name="city" value="{{ city }}" class="form-control" placeholder="Filter by city">
+            <button class="btn btn-primary" type="submit">Filter</button>
+        </form>
+    </div>
+    <table class="table table-hover">
+        <thead><tr><th>City</th><th>Temp (°C)</th><th>Humidity</th><th>Wind (km/h)</th><th>Pressure</th><th>Rainfall</th><th>Condition</th><th>Recorded At</th></tr></thead>
+        <tbody>
+            {% for r in records %}
+            <tr><td>{{ r.city }}</td><td>{{ r.temperature }}</td><td>{{ r.humidity }}%</td><td>{{ r.wind_speed }}</td><td>{{ r.pressure }} hPa</td><td>{{ r.rainfall }} mm</td><td>{{ r.weather_condition }}</td><td>{{ r.recorded_at }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
